@@ -1,0 +1,48 @@
+{
+  "name": "bybit-ai-agent-skill",
+  "version": "1.4.1",
+  "description": "Bybit V5 API skill for AI agents — spot, derivatives, earn, and account management with HMAC/RSA auth, rate limiting, and mainnet confirmation flow.",
+  "license": "MIT",
+  "source": "https://raw.githubusercontent.com/bybit-exchange/skills/main/SKILL.md",
+  "entry": "bybit_skill/skill.py",
+  "requires_env": [
+    "BYBIT_API_KEY",
+    "BYBIT_API_SECRET"
+  ],
+  "optional_env": [
+    "BYBIT_API_PRIVATE_KEY_PATH",
+    "BYBIT_ENV"
+  ],
+  "env_defaults": {
+    "BYBIT_ENV": "mainnet"
+  },
+  "modules": [
+    "market",
+    "spot",
+    "derivatives",
+    "account",
+    "earn"
+  ],
+  "tools": [
+    "bybit_get_price",
+    "bybit_get_orderbook",
+    "bybit_get_klines",
+    "bybit_get_funding_rate",
+    "bybit_get_wallet_balance",
+    "bybit_get_open_orders",
+    "bybit_get_order_history",
+    "bybit_get_positions",
+    "bybit_place_spot_order",
+    "bybit_cancel_spot_order",
+    "bybit_place_derivative_order",
+    "bybit_set_leverage",
+    "bybit_get_earn_products"
+  ],
+  "safety": {
+    "mainnet_confirmation_required": true,
+    "large_order_threshold_usd": 10000,
+    "large_order_balance_pct": 0.20,
+    "never_enable_withdrawals": true,
+    "key_masking": "first5+last4"
+  }
+}
